@@ -1,0 +1,20 @@
+# Netlify sceglie da solo la versione da pubblicare in base alla data (vedi scegli-versione.sh).
+# Le due funzioni pianificate in netlify/functions rilanciano la pubblicazione
+# alle 00:01 del 28/12 e alle 00:01 del 5/1 (ora italiana): serve la variabile BUILD_HOOK_URL.
+[build]
+  command = "bash scegli-versione.sh"
+  publish = "public"
+  functions = "netlify/functions"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

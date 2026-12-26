@@ -1,0 +1,6 @@
+# www verso il dominio senza www
+https://www.paolatorrieri.it/*      https://paolatorrieri.it/:splat  301!
+https://www.mammamodellobase.it/*   https://mammamodellobase.it/:splat  301!
+
+# DA ATTIVARE solo quando paolatorrieri.it punta a Netlify (togliere il # davanti):
+# https://mammamodellobase.it/*     https://paolatorrieri.it/:splat  301!

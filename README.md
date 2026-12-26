@@ -1,0 +1,15 @@
+# paolatorrieri.it
+
+- vecchio/   : copia (HTTrack) del sito attuale mammamodellobase.it, online fino al 27/12
+- in-arrivo/ : pagina "in arrivo", online dal 28/12 al 4/1
+- sito/      : sito completo, online dal 5/1
+- src/       : sorgenti del sito (config.json: link Stripe, prezzo corso base, Calendly, sede; poi `python src/buildp.py`)
+
+## Cambio automatico
+Netlify lancia `scegli-versione.sh`, che copia in public/ la cartella giusta in base alla data (ora italiana).
+Le funzioni in netlify/functions rilanciano la pubblicazione alle 00:01 del 28/12 e del 5/1.
+Serve in Netlify: Build hook creato + variabile d'ambiente BUILD_HOOK_URL con il suo indirizzo.
+Per forzare una versione: variabile FORZA_VERSIONE = vecchio | in-arrivo | sito, poi rilanciare la pubblicazione.
+
+## Domini
+Quando paolatorrieri.it punta a Netlify, togliere il # dalla riga mammamodellobase.it -> paolatorrieri.it in in-arrivo/_redirects e sito/_redirects.
