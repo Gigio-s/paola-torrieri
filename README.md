@@ -1,13 +1,13 @@
 # paolatorrieri.it
 
 - vecchio/   : copia (HTTrack) del sito attuale mammamodellobase.it, online fino al 27/12
-- in-arrivo/ : pagina "in arrivo", online dal 28/12 al 4/1
+- in-arrivo/ : pagina "in arrivo", non usata (va online solo con FORZA_VERSIONE = in-arrivo)
 - sito/      : sito completo, online dal 5/1
 - src/       : sorgenti del sito (config.json: link Stripe, prezzo corso base, Calendly, sede; poi `python src/buildp.py`)
 
 ## Cambio automatico
 Netlify lancia `scegli-versione.sh`, che copia in public/ la cartella giusta in base alla data (ora italiana).
-Le funzioni in netlify/functions rilanciano la pubblicazione alle 00:01 del 28/12 e del 5/1.
+La funzione in netlify/functions rilancia la pubblicazione alle 00:01 del 5/1 (passa-a-sito.mjs).
 Serve in Netlify: Build hook creato + variabile d'ambiente BUILD_HOOK_URL con il suo indirizzo.
 Per forzare una versione: variabile FORZA_VERSIONE = vecchio | in-arrivo | sito, poi rilanciare la pubblicazione.
 
