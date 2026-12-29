@@ -3,6 +3,7 @@
   var P = window.PT, sb = P.sb, esc = P.esc, toast = P.toast;
   var root = document.getElementById("ac-root");
   var isNew = /[?&]nuovo=1/.test(location.search);
+  var SEL_ON = false; /* selezione del mese bloccata finché non la sistemiamo (29/12/2026) */
   var st = { user: null, profile: null, owned: [], products: [], lessons: [], materials: [], progress: [], month: null };
 
   function chk(r) { if (r.error) throw r.error; return r.data; }
@@ -102,7 +103,7 @@
       return '<a class="ac-item" href="#c/' + encodeURIComponent(p.id) + '"><img src="' + esc(P.cover(p.cover)) + '" alt=""><span><small>' + P.TYPE[p.type] + "</small><b>" + esc(p.title) + "</b><em>" + sub + "</em>" + (n ? '<i class="bar"><i style="width:' + Math.round(d / n * 100) + '%"></i></i>' : "") + "</span></a>";
     }).join("");
     var empty = '<div class="ac-card"><h2>Ancora nessun contenuto</h2><p>Non trovo acquisti collegati a <b>' + esc(st.user.email) + '</b>. Se hai pagato con un\'altra email, scrivimi e la collego io.</p><p><a class="gb" href="/corsi.html">Guarda i corsi</a> <a class="gl" href="mailto:dott.p.torrieri@gmail.com">Scrivimi</a></p></div>';
-    var m = st.month, sel = "";
+    var m = SEL_ON ? st.month : null, sel = "";
     if (m && m.theme) {
       var items = [];
       if (m.olio_t) items.push(["L'olio del mese", m.olio_t, m.olio_d]);

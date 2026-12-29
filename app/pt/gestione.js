@@ -5,6 +5,7 @@
   var SECT = [["panoramica", "Panoramica"], ["corsi", "Corsi e contenuti"], ["clienti", "Clienti e accessi"], ["pagamenti", "Pagamenti"], ["newsletter", "Newsletter"], ["selezione", "Selezione del mese"]];
   var ST = { pubblicato: ["Pubblicato", "ok"], bozza: ["Bozza", "warn"], riservato: ["Riservato alle clienti", "info"], programmato: ["Programmato", "info"], attesa: ["Da preparare", "mute"] };
   var db = null, me = null, editing = null, editMonth = null, q = "";
+  var SEL_ON = false; /* selezione del mese bloccata finché non la sistemiamo (29/12/2026) */
 
   function pill(t, c) { return '<span class="gp ' + (c || "") + '">' + t + "</span>"; }
   function prod(id) { return db.products.filter(function (p) { return p.id === id; })[0] || null; }
@@ -94,7 +95,7 @@
   function shell(c, body) {
     root.className = "gx";
     root.innerHTML = '<aside class="gx-side"><a class="gx-brand" href="#panoramica"><img src="/pt/img/logo-paola.png" alt=""><span>Paola Torrieri<small>Gestionale</small></span></a><nav>' +
-      SECT.map(function (s) { return '<a href="#' + s[0] + '"' + (s[0] === c ? ' aria-current="page"' : "") + ">" + s[1] + "</a>"; }).join("") +
+      SECT.map(function (s) { var lock = s[0] === "selezione" && !SEL_ON; return '<a href="#' + s[0] + '"' + (s[0] === c ? ' aria-current="page"' : "") + (lock ? ' class="lock"' : "") + ">" + s[1] + (lock ? ' <small>in arrivo</small>' : "") + "</a>"; }).join("") +
       '</nav><div class="gx-foot"><a href="/" target="_blank" rel="noopener">Apri il sito ↗</a><a href="/area-clienti/" target="_blank" rel="noopener">Apri l\'area clienti ↗</a><button type="button" id="g-rel">Aggiorna i dati</button><button type="button" id="g-out">Esci</button></div></aside>' +
       '<main class="gx-main"><div class="gx-top"><h1>' + SECT.filter(function (s) { return s[0] === c; })[0][1] + '</h1><span class="gx-env">' + esc(me.email) + "</span></div>" + body + "</main>";
     root.querySelector("#g-out").addEventListener("click", async function () { await sb.auth.signOut(); login(); });
@@ -120,7 +121,7 @@
     });
     wait.forEach(function (c) { todo.push(esc(c.name || c.email) + " ha un acquisto ma non ha ancora creato l'accesso all'area clienti."); });
     var nm = db.months.filter(function (m) { return m.key > mk; })[0];
-    if (nm && filled(nm) < 5) todo.push("Selezione di " + P.mlabel(nm.key).toLowerCase() + ": mancano " + (5 - filled(nm)) + " voci. <a href=\"#selezione\">Completala</a>");
+    if (SEL_ON && nm && filled(nm) < 5) todo.push("Selezione di " + P.mlabel(nm.key).toLowerCase() + ": mancano " + (5 - filled(nm)) + " voci. <a href=\"#selezione\">Completala</a>");
     if (!todo.length) todo.push("Tutto in ordine.");
     var last = db.payments.slice(0, 6);
     return '<div class="gx-stats"><div><b>' + reg + "</b><span>clienti con accesso all'area</span></div><div><b>" + wait.length + "</b><span>hanno acquistato, non ancora registrate</span></div><div><b>" + nlList().length + "</b><span>iscritte alla newsletter</span></div><div><b>" + eur(inc) + "</b><span>incassi di " + P.MESI[new Date().getMonth()] + "</span></div></div>" +
@@ -345,6 +346,7 @@
 
   /* ---------- selezione del mese ---------- */
   function vSelezione() {
+    if (!SEL_ON) return '<div class="gx-box gx-lockbox"><h2>Selezione del mese: in arrivo</h2><p class="muted">Questa sezione la stiamo sistemando insieme e per ora è bloccata. Non compare né sul sito né nell\'area clienti. Ti avvisiamo appena è pronta.</p></div>';
     var ck = P.curKey();
     if (!editMonth) editMonth = (db.months.filter(function (m) { return m.key >= ck; })[0] || db.months[0] || {}).key;
     var m = db.months.filter(function (x) { return x.key === editMonth; })[0];
@@ -365,6 +367,7 @@
       '</div><div class="gx-actions"><button class="gb">Salva</button></div><p class="small muted">"Pronto" e "Pubblicato" sono visibili sul sito e nell\'area clienti dal primo giorno del mese.</p></form>';
   }
   function wireSelezione() {
+    if (!SEL_ON) return;
     root.querySelectorAll("[data-mk]").forEach(function (b) { b.addEventListener("click", function () { editMonth = b.dataset.mk; render(); }); });
     root.querySelector("#m-add").addEventListener("click", async function () {
       var last = db.months.length ? db.months[db.months.length - 1].key : P.curKey(), y = +last.slice(0, 4), mo = +last.slice(5) + 1; if (mo > 12) { mo = 1; y++; }
