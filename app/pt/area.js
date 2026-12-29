@@ -85,7 +85,7 @@
   /* ---------- pagine ---------- */
   function render() {
     var h = location.hash.replace("#", "");
-    if (h.indexOf("c/") === 0) return course(decodeURIComponent(h.slice(2)));
+    if (h.indexOf("c/") === 0) return course(decodeURIComponent(h.slice(2).split("/")[0]));
     if (h === "profilo") return profile();
     home();
   }
