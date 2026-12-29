@@ -13,3 +13,10 @@ Per forzare una versione: variabile FORZA_VERSIONE = vecchio | in-arrivo | sito,
 
 ## Domini
 Quando paolatorrieri.it punta a Netlify, togliere il # dalla riga mammamodellobase.it -> paolatorrieri.it in in-arrivo/_redirects e sito/_redirects.
+
+## Gestionale e area clienti (dal 29/12/2026)
+- app/gestione/      gestionale di Paola (corsi, lezioni video, materiali, clienti e accessi, pagamenti, newsletter, selezione del mese). Online sempre su /gestione/
+- app/area-clienti/  area clienti (registrazione con l'email del pagamento, corsi acquistati, video protetti). Online sempre su /area-clienti/
+- app/pt/            codice comune (Supabase progetto studiodigitalitalia, tabelle pt_*, archivio pt-media e pt-covers)
+- netlify/functions/stripe-webhook.mjs  riceve i pagamenti Stripe su /api/stripe-webhook e sblocca il corso
+Variabili Netlify (mai nel codice): STRIPE_WEBHOOK_SECRET, SUPABASE_SERVICE_ROLE_KEY, BUILD_HOOK_URL.

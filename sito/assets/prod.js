@@ -2,6 +2,7 @@
 (function () {
   document.addEventListener("DOMContentLoaded", function () {
     var CFG = window.PT_CFG || {};
+    var PT_URL = "https://vdwuradyigrqbtkblzzk.supabase.co", PT_KEY = "sb_publishable_saNLAtumDIk7oeHwiJe44A_l1awF-nG";
     /* Effetti 3D (attivi solo nelle versioni 3 e 4) */
     var fine = window.matchMedia("(pointer: fine)").matches, still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     function is3d() { var v = document.documentElement.getAttribute("data-v"); return v === "3" || v === "4"; }
@@ -48,10 +49,32 @@
     /* Prenotazione incontro conoscitivo: Calendly se configurato, altrimenti pagina contatti */
     if (CFG.calendly) document.querySelectorAll("[data-book]").forEach(function (b) { b.href = CFG.calendly; b.target = "_blank"; b.rel = "noopener"; });
 
+    /* Corsi dal gestionale di Paola (Supabase): se il collegamento non risponde restano le schede scritte nella pagina */
+    function ptApi(path, o) {
+      o = o || {}; o.headers = Object.assign({ apikey: PT_KEY, Authorization: "Bearer " + PT_KEY, "Content-Type": "application/json" }, o.headers || {});
+      return fetch(PT_URL + "/rest/v1/" + path, o).then(function (r) { if (!r.ok) throw r.status; return r.json(); });
+    }
+    function escH(t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+    function euro(n) { n = Number(n) || 0; return (n % 1 ? n.toFixed(2) : String(n)).replace(".", ",") + " €"; }
+    var lists = document.querySelectorAll("[data-pt-list]");
+    if (lists.length && window.fetch) ptApi("pt_products?select=id,type,title,short,descr,price,cover,stripe_link,pos&status=eq.pubblicato&type=in.(corso,presenza)&order=pos.asc,title.asc").then(function (rows) {
+      if (!rows.length) return;
+      var html = rows.map(function (p) {
+        var img = /^https?:/.test(p.cover) ? p.cover : (p.cover ? "/" + p.cover.replace(/^\//, "") : "/img/luce.jpg"), price = Number(p.price) ? euro(p.price) : "";
+        var pill = p.type === "presenza" ? "In presenza" : (/^c-base$/.test(p.id) ? "Corso base" : "Corso sugli oli");
+        return '<article class="course tilt reveal in"><img src="' + escH(img) + '" alt="" loading="lazy"><div class="cb lift"><span class="pill">' + pill + "</span><h3>" + escH(p.title) + "</h3>" +
+          '<ul class="facts"><li><b>Formato:</b> ' + (p.type === "presenza" ? "in presenza" : "online, da seguire quando vuoi") + "</li>" + (p.descr ? "<li>" + escH(p.descr) + "</li>" : "") + "</ul>" +
+          '<p class="price-s">' + (price ? "Contributo " + price : "Contributo in arrivo") + "</p>" +
+          '<button class="btn btn-ghost" data-buy="' + escH(p.title + (price ? " · " + price : "")) + '" data-pid="' + escH(p.id) + '"' + (p.stripe_link ? ' data-pay="' + escH(p.stripe_link) + '"' : "") + ">Iscriviti</button></div></article>";
+      });
+      lists.forEach(function (l) { var max = +l.dataset.ptMax || html.length; l.innerHTML = html.slice(0, max).join(""); });
+    }).catch(function () {});
+
     /* Iscrizione ai corsi: link di pagamento Stripe di ogni corso */
     var cur = null;
-    document.querySelectorAll("[data-buy]").forEach(function (b) {
-      b.addEventListener("click", function () {
+    document.addEventListener("click", function (ev) {
+      var b = ev.target.closest && ev.target.closest("[data-buy]"); if (!b) return;
+      (function () {
         cur = b;
         var m = document.getElementById("m-buy"), has = !!b.dataset.pay;
         m.querySelector(".what").textContent = b.dataset.buy;
@@ -59,7 +82,7 @@
         var wa = m.querySelector(".wa-link"); if (wa) wa.href = "https://wa.me/393474184718?text=" + encodeURIComponent("Ciao Paola, vorrei iscrivermi a: " + b.dataset.buy);
         var ml = m.querySelector(".mail-link"); if (ml) ml.href = "mailto:dott.p.torrieri@gmail.com?subject=" + encodeURIComponent("Iscrizione: " + b.dataset.buy);
         open("m-buy");
-      });
+      })();
     });
     var go = document.querySelector("#m-buy .go");
     if (go) go.addEventListener("click", function () {
@@ -67,6 +90,7 @@
       for (var i = 0; i < boxes.length; i++) if (!boxes[i].checked) { toast("Per continuare spunta le due caselle."); return; }
       var em = document.getElementById("buy-e"), url = cur.dataset.pay;
       if (em.value && em.checkValidity()) url += (url.indexOf("?") < 0 ? "?" : "&") + "prefilled_email=" + encodeURIComponent(em.value.trim());
+      if (cur.dataset.pid) url += (url.indexOf("?") < 0 ? "?" : "&") + "client_reference_id=" + encodeURIComponent(cur.dataset.pid);
       location.href = url;
     });
 
@@ -76,7 +100,9 @@
         if (!window.fetch) return;
         e.preventDefault();
         var btn = f.querySelector("button[type=submit], button:not([type])"); if (btn) btn.disabled = true;
-        fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(new FormData(f)).toString() })
+        var fd = new FormData(f);
+        if (/newsletter/.test(fd.get("form-name") || "") && fd.get("email")) ptApi("rpc/pt_subscribe", { method: "POST", body: JSON.stringify({ p_email: String(fd.get("email")) }) }).catch(function () {});
+        fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(fd).toString() })
           .then(function (r) { if (!r.ok) throw 0; toast(f.dataset.ok || "Grazie! Messaggio ricevuto."); f.reset(); })
           .catch(function () { toast("Invio non riuscito. Riprova o scrivimi su WhatsApp."); })
           .then(function () { if (btn) btn.disabled = false; });

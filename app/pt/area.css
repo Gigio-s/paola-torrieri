@@ -1,0 +1,61 @@
+/* Area clienti di Paola Torrieri */
+body { background: #faf6f1; }
+.ac-head { background: #fff; border-bottom: 1px solid var(--line); }
+.ac-head .in { max-width: 1080px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ac-head a.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-family: "Spectral", Georgia, serif; font-size: 1.2rem; }
+.ac-head a.brand img { width: 44px; height: auto; }
+.ac-head .back { font-size: 14px; }
+#ac-root { max-width: 1080px; margin: 0 auto; padding: 28px 20px 70px; }
+.eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: 12px; font-weight: 700; color: var(--sage); margin: 0 0 4px; }
+.ac-banner { background: var(--sage-s); border: 1px solid #cfd8c2; border-radius: var(--r); padding: 14px 18px; margin-bottom: 18px; }
+.ac-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+.ac-card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px; display: grid; gap: 8px; }
+.ac-card.hi { border-color: var(--sage); box-shadow: 0 0 0 3px var(--sage-s); }
+.ac-card.ac-center { max-width: 520px; margin: 30px auto; text-align: center; }
+.ac-card .gb { justify-content: center; margin-top: 6px; }
+label.f { margin-top: 4px; }
+.consent { display: flex; gap: 8px; align-items: flex-start; font-weight: 400; color: var(--ink); font-size: 13.5px; margin-top: 6px; }
+.consent input { width: auto; margin-top: 3px; }
+.ac-how { margin-top: 26px; background: #fff; border: 1px dashed var(--line); border-radius: 18px; padding: 18px 22px; }
+.ac-how ol { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+.ac-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
+.ac-top h1 { margin: 0; font-size: 2rem; }
+.ac-nav { display: flex; gap: 16px; align-items: center; font-weight: 700; font-size: 14px; }
+.ac-nav a { text-decoration: none; padding-bottom: 3px; border-bottom: 2px solid transparent; }
+.ac-nav a[aria-current] { border-color: var(--sage); }
+.ac-h { margin-top: 6px; }
+.ac-items { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+.ac-item { display: grid; background: #fff; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; text-decoration: none; color: var(--ink); transition: transform .2s, box-shadow .2s; }
+.ac-item:hover { transform: translateY(-3px); box-shadow: 0 18px 40px -26px rgba(60, 40, 30, .45); }
+.ac-item img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.ac-item span { padding: 14px 16px 16px; display: grid; gap: 4px; }
+.ac-item small { color: var(--sage); font-weight: 700; font-size: 12px; }
+.ac-item b { font-family: "Spectral", Georgia, serif; font-weight: 500; font-size: 1.1rem; line-height: 1.25; }
+.ac-item em { font-style: normal; color: var(--muted); font-size: 13px; }
+.bar { display: block; height: 5px; background: var(--line); border-radius: 5px; overflow: hidden; margin-top: 4px; }
+.bar i { display: block; height: 100%; background: var(--sage); }
+.ac-sel { margin-top: 34px; background: linear-gradient(135deg, #fff, #f3ede4); border: 1px solid var(--line); border-radius: 22px; padding: 26px; }
+.ac-sel blockquote { margin: 0 0 16px; font-family: "Spectral", Georgia, serif; font-style: italic; font-size: 1.15rem; color: var(--muted); }
+.ac-selg { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }
+.ac-selg div { background: #fff; border-radius: 14px; padding: 14px; border: 1px solid var(--line); }
+.ac-selg small { color: var(--sage); font-weight: 700; font-size: 12px; display: block; }
+.ac-selg b { display: block; margin: 2px 0 4px; }
+.ac-selg p { margin: 0 0 6px; font-size: 14px; color: var(--muted); }
+.ac-back { margin: -8px 0 14px; font-size: 14px; }
+.ac-course { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 24px; align-items: start; }
+.ac-player { position: relative; background: #1f1a15; border-radius: 16px; overflow: hidden; aspect-ratio: 16 / 9; display: grid; place-items: center; margin: 10px 0 14px; }
+.ac-player video { width: 100%; height: 100%; background: #000; }
+.ac-player audio { width: 90%; }
+.ac-player .gx-loading { color: #e9dfd3; }
+.ac-wm { position: absolute; right: 14px; top: 12px; color: rgba(255, 255, 255, .28); font-size: 12px; pointer-events: none; user-select: none; }
+.ac-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+.ac-side { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 18px; position: sticky; top: 16px; }
+.ac-side h3 { margin-top: 0; }
+.ac-les { margin: 0 0 14px; padding-left: 22px; display: grid; gap: 6px; }
+.ac-les a { text-decoration: none; color: var(--ink); display: flex; justify-content: space-between; gap: 8px; }
+.ac-les small { color: var(--muted); white-space: nowrap; }
+.ac-les li.on a { font-weight: 800; color: var(--brand); }
+.ac-les li.ok::marker { content: "✓  "; color: var(--sage); }
+.ac-mats, .ac-list { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+.ac-mats .linkbtn { font-size: 14px; text-align: left; }
+@media (max-width: 820px) { .ac-grid, .ac-course { grid-template-columns: 1fr; } .ac-side { position: static; } .ac-top h1 { font-size: 1.6rem; } }

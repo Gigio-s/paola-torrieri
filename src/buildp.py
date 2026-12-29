@@ -47,7 +47,7 @@ def header(cur):
     return f'''<a class="skip" href="#main">Vai al contenuto</a>
 <div class="topbar"><div class="wrap">
   <div class="tb-l"><a href="tel:+393474184718">Tel. +39 347 4184718</a><a href="mailto:dott.p.torrieri@gmail.com">dott.p.torrieri@gmail.com</a></div>
-  <div class="tb-r"><span>Vicenza e online</span><a href="https://www.instagram.com/paola.torrieri/" target="_blank" rel="noopener">Instagram</a></div>
+  <div class="tb-r"><span>Vicenza e online</span><a href="https://www.instagram.com/paola.torrieri/" target="_blank" rel="noopener">Instagram</a><a href="/area-clienti/">Area clienti</a></div>
 </div></div>
 <header class="site-header"><div class="wrap hdr">
   <a class="brand" href="index.html"><img class="logo-img" src="{I('logo-paola.png')}" alt="Logo Paola Torrieri" width="110" height="120"><span><span class="name">Paola Torrieri</span><span class="tag"><span>Dott.ssa in Psicologia Magistrale</span><span>Counselor Dinamico Relazionale</span></span></span></a>
@@ -156,6 +156,8 @@ COURSES_REAL = [
   ("online-zoom2.jpg", "Copaiba: Il Balsamo Interiore", "25 €"),
 ]
 COURSE_BASE = ("oli-diffusore.jpg", "Corso base di Aromaterapia", CFG.get("prezzo_corso_base", ""))
+PT_IDS = {"Corso base di Aromaterapia": "c-base", "Neroli: La Cura dei tuoi Talenti": "c-ner", "Zenzero: Il Coraggio di Agire": "c-zen", "Mirra: Sentirti al Sicuro": "c-mir",
+          "Tea Tree Olio della Purificazione - Maschile e Femminile": "c-tea", "Patchouli: Ritrovare il proprio Centro": "c-pat", "Copaiba: Il Balsamo Interiore": "c-cop"}
 def course_card(img, title, price, pill="Corso sugli oli"):
     pr = f"Contributo {price}" if price else "Contributo in arrivo"
     buy = f"{title} · {price}" if price else title
@@ -165,7 +167,7 @@ def course_card(img, title, price, pill="Corso sugli oli"):
   <span class="pill">{pill}</span><h3>{title}</h3>
   <ul class="facts"><li><b>Formato:</b> online, da seguire quando vuoi</li><li><b>Dentro trovi:</b> le lezioni e la meditazione guidata dell'olio</li></ul>
   <p class="price-s">{pr}</p>
-  <button class="btn btn-ghost" data-buy="{buy}"{dp}>Iscriviti</button></div></article>'''
+  <button class="btn btn-ghost" data-buy="{buy}" data-pid="{PT_IDS.get(title, "")}"{dp}>Iscriviti</button></div></article>'''
 def all_courses():
     return course_card(*COURSE_BASE, pill="Corso base") + "".join(course_card(*c) for c in COURSES_REAL)
 
@@ -201,7 +203,7 @@ hero_new = f'''<section class="hero3d">
 home = hero_new + f'''
 <section><div class="wrap">
   <div class="center narrow"><p class="eyebrow">Corsi online</p>{SEP}<h2>I corsi sugli oli essenziali</h2><p class="lead">Un corso per ogni olio, con le lezioni e la sua meditazione guidata. Lo segui online, con i tuoi tempi.</p></div>
-  <p class="swipe-hint" aria-hidden="true">Scorri →</p><div class="grid g3 mt">{"".join(course_card(*cc) for cc in COURSES_REAL[:3])}</div>
+  <p class="swipe-hint" aria-hidden="true">Scorri →</p><div class="grid g3 mt" data-pt-list="corsi" data-pt-max="3">{"".join(course_card(*cc) for cc in COURSES_REAL[:3])}</div>
   <p class="center mt"><a href="corsi.html" class="btn btn-ghost">Vedi tutti i corsi</a></p>
 </div></section>
 
@@ -258,7 +260,7 @@ shop = ptitle("Corsi e risorse", "Per continuare a casa", "I corsi sugli oli ess
 <section><div class="wrap">
   <nav class="shop-nav" aria-label="Sezioni della pagina"><a href="#corsi">Corsi</a><a href="#meditazioni">Meditazioni</a><a href="#oli">Oli essenziali</a></nav>
   <h2 id="corsi" class="mt" style="scroll-margin-top:120px">Corsi sugli oli essenziali</h2><p class="muted">Un corso per ogni olio, da seguire online con i tuoi tempi. <a href="corsi.html">Vedi tutti i corsi</a>.</p>
-  <div class="grid g3">{"".join(course_card(*cc) for cc in COURSES_REAL[:3])}</div>
+  <div class="grid g3" data-pt-list="corsi" data-pt-max="3">{"".join(course_card(*cc) for cc in COURSES_REAL[:3])}</div>
   <h2 id="meditazioni" class="mt" style="scroll-margin-top:120px">Meditazioni guidate</h2>
   <div class="med-all reveal"><div><span class="pill">In arrivo</span><h3>Le meditazioni sugli oli</h3><p>Ogni olio ha la sua meditazione guidata, in audio e in video. Oggi la trovi dentro il corso dell'olio; presto potrai prenderla anche da sola. Iscriviti alla newsletter per sapere quando escono.</p></div><div class="foot"><a class="btn btn-sm" href="newsletter.html">Avvisami</a></div></div>
   <h2 id="oli" class="mt" style="scroll-margin-top:120px">Oli essenziali</h2><p class="muted">Gli oli essenziali che uso nei miei percorsi e nei corsi.</p>
@@ -399,9 +401,9 @@ page("chi-sono.html", "Chi sono · Paola Torrieri", "La storia di Paola Torrieri
 cc = all_courses()
 corsi = ptitle('<a href="shop.html">Corsi e risorse</a> › Corsi', "I corsi sugli oli essenziali", "Un corso per ogni olio, da seguire online quando vuoi, con le lezioni e la sua meditazione guidata.") + f'''
 <section><div class="wrap">
-  <div class="grid g3">{cc}</div>
+  <div class="grid g3" data-pt-list="corsi">{cc}</div>
   <div class="rv-scroll mt"><button type="button" class="rv-nav prev" aria-label="Precedenti">‹</button><div class="rv-row">{rev_by_id("WA0080", "WA0088", "WA0094", "WA0078", "WA0098", "WA0086", "WA0099")}</div><button type="button" class="rv-nav next" aria-label="Successive">›</button></div><p class="center small"><a class="more" href="recensioni.html">Tutte le testimonianze</a></p>
-  <p class="small muted mt">Dopo il pagamento ricevi via email l'accesso alle lezioni. Per qualsiasi dubbio <a href="contatti.html">scrivimi</a>.</p>
+  <p class="small muted mt">Dopo il pagamento crea il tuo accesso nell'<a href="/area-clienti/">area clienti</a> con la stessa email: trovi subito le lezioni. Per qualsiasi dubbio <a href="contatti.html">scrivimi</a>.</p>
 </div></section>'''
 page("corsi.html", "Corsi · Paola Torrieri", "I corsi online di Paola Torrieri sugli oli essenziali: Neroli, Zenzero, Mirra, Tea Tree, Patchouli, Copaiba e il corso base di Aromaterapia.", corsi, og="online-zoom.jpg")
 

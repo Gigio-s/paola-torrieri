@@ -11,4 +11,6 @@ elif [ "$ORA" -ge 202701050000 ]; then SRC="sito"
 else SRC="vecchio"; fi
 if [ ! -d "$SRC" ]; then echo "Cartella $SRC mancante, pubblico vecchio"; SRC="vecchio"; fi
 rm -rf public && cp -r "$SRC" public
+# gestionale (/gestione/) e area clienti (/area-clienti/) sono sempre online, qualunque versione sia pubblicata
+cp -r app/. public/
 echo "Ora italiana $ORA: pubblico la cartella $SRC"
